@@ -1,0 +1,1371 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>모험도 여행도 귀찮아서 길드를 샀습니다.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+<style>
+  :root {
+    --bg-deep: #09120f;
+    --bg-panel: #0f1c17;
+    --bg-card: #14251e;
+    --gold: #d4b062;
+    --gold-bright: #f5dc9b;
+    --gold-line: rgba(212, 176, 98, 0.34);
+    --gold-line-strong: rgba(212, 176, 98, 0.72);
+    --text-main: #f2efe9;
+    --text-muted: #98aba2;
+    --font-sans: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+    --font-title: 'Gowun Batang', Georgia, serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--bg-deep);
+    color: var(--text-main);
+    line-height: 1.55;
+    overflow-x: hidden;
+    letter-spacing: -0.015em;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .crack-banner-wrap {
+    max-width: 1140px;
+    margin: 24px auto 8px;
+    padding: 0 20px;
+  }
+  .crack-banner-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 14px 22px;
+    border-radius: 10px;
+    border: 1px solid var(--gold-line-strong);
+    background: linear-gradient(90deg, rgba(212, 176, 98, 0.18), rgba(20, 37, 30, 0.92));
+    color: var(--gold-bright);
+    text-decoration: none;
+    font-weight: 700;
+    transition: all 0.2s ease;
+  }
+  .crack-banner-link:hover {
+    background: var(--gold);
+    color: #09120f;
+  }
+
+  /* =========================================================
+     1. 첫 화면 풀스크린 표지
+     ========================================================= */
+  #cover-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 32px 24px;
+    background:
+      radial-gradient(circle at 50% 45%, rgba(16, 36, 29, 0.42) 0%, rgba(5, 10, 8, 0.92) 85%),
+      url('https://raw.githubusercontent.com/mhd-L/mhd/refs/heads/main/BG/1.png') center/cover no-repeat;
+    border-bottom: 1px solid var(--gold-line-strong);
+    cursor: grab;
+    user-select: none;
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease;
+  }
+  #cover-screen:active { cursor: grabbing; }
+  #cover-screen.dismissed {
+    transform: translateY(-102%);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .cover-frame {
+    max-width: 640px;
+    width: 100%;
+    padding: 54px 36px 46px;
+    background: rgba(9, 18, 15, 0.72);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--gold-line-strong);
+    border-radius: 16px;
+    box-shadow: 0 28px 72px rgba(0, 0, 0, 0.8), inset 0 0 0 1px rgba(212, 176, 98, 0.14);
+  }
+  .cover-title {
+    font-family: var(--font-title);
+    font-size: clamp(1.35rem, 2.8vw, 1.85rem);
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    color: #f7f3eb;
+    text-shadow: 0 3px 18px rgba(0, 0, 0, 0.9);
+    line-height: 1.45;
+    word-break: keep-all;
+  }
+  .cover-divider {
+    width: 56px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 24px auto 26px;
+  }
+  .cover-guide {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    color: var(--gold-bright);
+    font-family: var(--font-sans);
+  }
+  .cover-guide-text {
+    font-size: 0.86rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: #e6dcc6;
+    opacity: 0.9;
+  }
+  .gold-arrow-circle {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid var(--gold-line-strong);
+    background: rgba(212, 176, 98, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gold-bright);
+    box-shadow: 0 0 16px rgba(212, 176, 98, 0.18), inset 0 0 8px rgba(212, 176, 98, 0.12);
+    animation: arrowBounce 2s ease-in-out infinite;
+    transition: all 0.22s ease;
+  }
+  .cover-guide:hover .gold-arrow-circle {
+    background: var(--gold);
+    color: #09120f;
+    border-color: var(--gold-bright);
+    box-shadow: 0 0 22px rgba(212, 176, 98, 0.45);
+  }
+  @keyframes arrowBounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(6px); }
+  }
+
+  /* =========================================================
+     2. 마우스오버 이미지 확대 팝업
+        - 인물(zoom-large): 우측 하단 고정
+        - 배경(zoom-bg): 우측 상단 고정
+     ========================================================= */
+  #img-zoom-pop {
+    position: fixed;
+    z-index: 10000;
+    pointer-events: none;
+    display: none;
+    background: rgba(6, 12, 10, 0.96);
+    border: 1px solid var(--gold-line-strong);
+    border-radius: 12px;
+    padding: 10px;
+    box-shadow: 0 22px 56px rgba(0, 0, 0, 0.92), 0 0 0 1px rgba(212, 176, 98, 0.24);
+    flex-direction: column;
+    align-items: center;
+    animation: popIn 0.16s ease-out;
+  }
+  @keyframes popIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  #img-zoom-pop.zoom-large {
+    right: 28px;
+    bottom: 28px;
+    top: auto;
+    left: auto;
+  }
+  #img-zoom-pop.zoom-large img {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: calc(100vw - 64px);
+    max-height: calc(100vh - 96px);
+    object-fit: contain;
+    border-radius: 8px;
+  }
+  #img-zoom-pop.zoom-bg {
+    top: 24px;
+    right: 28px;
+    bottom: auto;
+    left: auto;
+  }
+  #img-zoom-pop.zoom-bg img {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: min(640px, 88vw);
+    max-height: min(460px, 70vh);
+    object-fit: contain;
+    border-radius: 8px;
+  }
+  #img-zoom-caption {
+    margin-top: 8px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--gold-bright);
+    letter-spacing: 0.01em;
+  }
+
+  /* =========================================================
+     2-2. 공용 마우스오버 설명 툴팁 (해금 단계 & 핵심 시스템 공통)
+     ========================================================= */
+  #kw-tooltip {
+    position: fixed;
+    z-index: 10001;
+    pointer-events: none;
+    display: none;
+    max-width: 450px;
+    background: rgba(8, 16, 13, 0.98);
+    border: 1px solid var(--gold-line-strong);
+    border-radius: 12px;
+    padding: 18px 22px;
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.92), 0 0 0 1px rgba(212, 176, 98, 0.24);
+  }
+  #kw-tooltip-title {
+    font-size: 1.18rem;
+    font-weight: 800;
+    color: var(--gold-bright);
+    margin-bottom: 9px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(212, 176, 98, 0.3);
+  }
+  #kw-tooltip-desc {
+    font-size: 1.06rem;
+    color: #f2f6f4;
+    line-height: 1.72;
+    word-break: keep-all;
+    white-space: pre-line;
+  }
+
+  /* =========================================================
+     3. 메인 화면 스타일 (짙은 그린 + 얇은 금테)
+     ========================================================= */
+  header.banner {
+    position: relative;
+    padding: 46px 20px 40px;
+    text-align: center;
+    background:
+      linear-gradient(180deg, rgba(9, 18, 15, 0.52) 0%, rgba(9, 18, 15, 0.96) 100%),
+      url('https://raw.githubusercontent.com/mhd-L/mhd/refs/heads/main/BG/1.png') center/cover no-repeat;
+    border-bottom: 1px solid var(--gold-line);
+  }
+  .reopen-cover {
+    position: absolute;
+    top: 14px;
+    right: 18px;
+    padding: 5px 12px;
+    font-family: var(--font-sans);
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--gold-bright);
+    background: rgba(9, 18, 15, 0.82);
+    border: 1px solid var(--gold-line);
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .reopen-cover:hover { border-color: var(--gold-bright); }
+
+  header.banner h1 {
+    font-family: var(--font-title);
+    font-size: clamp(1.4rem, 2.8vw, 1.95rem);
+    font-weight: 400;
+    letter-spacing: 0.03em;
+    color: #f7f3eb;
+    text-shadow: 0 3px 16px rgba(0,0,0,0.85);
+    margin-bottom: 6px;
+  }
+
+  .tabs {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 22px auto 30px;
+    padding: 0 16px;
+    position: relative;
+    z-index: 10;
+  }
+  .tab-btn {
+    padding: 10px 22px;
+    background: var(--bg-panel);
+    color: var(--text-muted);
+    border: 1px solid var(--gold-line);
+    border-radius: 8px;
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .tab-btn:hover { border-color: var(--gold-line-strong); color: var(--text-main); }
+  .tab-btn.active {
+    background: linear-gradient(135deg, #dfc077, #b89142);
+    color: #09120f;
+    border-color: var(--gold-bright);
+    box-shadow: 0 4px 18px rgba(212, 176, 98, 0.25);
+  }
+
+  .container {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 20px 70px;
+  }
+  .panel { display: none; }
+  .panel.active { display: block; animation: fade 0.22s ease; }
+  @keyframes fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* =========================================================
+     4. 인물 목록 상단 해금조건 요약 배너 + 시나리오 개요
+     ========================================================= */
+  .unlock-overview {
+    background: linear-gradient(135deg, #13261f 0%, #0b1612 100%);
+    border: 1px solid var(--gold-line-strong);
+    border-radius: 14px;
+    padding: 30px 34px;
+    margin-bottom: 24px;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+  }
+  .unlock-overview-title {
+    font-family: var(--font-title);
+    font-size: clamp(1.18rem, 2.2vw, 1.42rem);
+    font-weight: 400;
+    color: var(--gold-bright);
+    margin-bottom: 14px;
+    letter-spacing: 0.02em;
+  }
+  .unlock-overview-desc {
+    font-family: var(--font-title);
+    font-size: clamp(1.02rem, 1.6vw, 1.14rem);
+    font-weight: 400;
+    color: #efe9dc;
+    line-height: 1.9;
+    letter-spacing: 0.01em;
+    margin-bottom: 22px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid rgba(212, 176, 98, 0.26);
+    word-break: keep-all;
+  }
+  .unlock-overview-desc strong {
+    color: var(--gold-bright);
+    font-weight: 700;
+  }
+  .unlock-steps-hint {
+    font-size: 0.84rem;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+  }
+  .unlock-steps {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.94rem;
+  }
+  .u-step {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    background: rgba(9, 18, 15, 0.88);
+    border: 1px solid var(--gold-line);
+    border-radius: 8px;
+    color: var(--text-main);
+    cursor: help;
+    transition: all 0.16s ease;
+  }
+  .u-step:hover {
+    background: rgba(212, 176, 98, 0.22);
+    border-color: var(--gold-bright);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+  }
+  .u-step strong { color: var(--gold-bright); font-weight: 800; }
+  .u-arrow { color: var(--gold); font-weight: 800; }
+
+  .char-tab-guide {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-bottom: 14px;
+  }
+
+  /* =========================================================
+     5. 등장인물 목록: 좌측 세로 마우스오버 + 우측 상세
+     ========================================================= */
+  .filter-row {
+    display: flex;
+    justify-content: flex-start;
+    gap: 8px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+  }
+  .f-btn {
+    padding: 6px 15px;
+    border-radius: 999px;
+    background: var(--bg-panel);
+    border: 1px solid var(--gold-line);
+    color: var(--text-muted);
+    font-family: var(--font-sans);
+    font-size: 0.83rem;
+    cursor: pointer;
+  }
+  .f-btn.active, .f-btn:hover {
+    background: rgba(212, 176, 98, 0.18);
+    border-color: var(--gold);
+    color: var(--gold-bright);
+    font-weight: 700;
+  }
+
+  .char-split {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 22px;
+    align-items: start;
+  }
+  @media (max-width: 820px) {
+    .char-split { grid-template-columns: 1fr; }
+  }
+
+  .char-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 680px;
+    overflow-y: auto;
+    padding-right: 4px;
+  }
+  .char-sidebar::-webkit-scrollbar { width: 5px; }
+  .char-sidebar::-webkit-scrollbar-thumb { background: var(--gold-line); border-radius: 999px; }
+
+  .roster-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 13px;
+    background: var(--bg-panel);
+    border: 1px solid var(--gold-line);
+    border-radius: 10px;
+    cursor: pointer;
+    text-align: left;
+    font-family: var(--font-sans);
+    transition: all 0.15s;
+  }
+  .roster-item:hover, .roster-item.active {
+    background: linear-gradient(90deg, rgba(212, 176, 98, 0.24) 0%, #14251e 100%);
+    border-color: var(--gold-bright);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+  }
+  .roster-thumb {
+    width: 56px;
+    height: 56px;
+    border-radius: 8px;
+    object-fit: cover;
+    object-position: top center;
+    border: 1px solid var(--gold-line);
+    flex-shrink: 0;
+    background: #060c0a;
+  }
+  .roster-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+    flex: 1;
+  }
+  .unlock-tag {
+    display: inline-block;
+    align-self: flex-start;
+    padding: 3px 10px;
+    border-radius: 6px;
+    font-size: 0.84rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    background: rgba(212, 176, 98, 0.22);
+    color: var(--gold-bright);
+    border: 1px solid var(--gold-line-strong);
+  }
+  .unlock-tag.init {
+    background: rgba(74, 222, 128, 0.16);
+    color: #9ae6b4;
+    border-color: rgba(74, 222, 128, 0.45);
+  }
+  .unlock-tag.danger {
+    background: rgba(251, 113, 133, 0.2);
+    color: #feb2b2;
+    border-color: rgba(251, 113, 133, 0.5);
+  }
+  .roster-name-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .roster-name {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #fff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .roster-code {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    font-family: 'Consolas', monospace;
+  }
+
+  /* 우측 선택 인물 상세 패널 */
+  .char-detail {
+    background: var(--bg-panel);
+    border: 1px solid var(--gold-line);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .detail-top-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 13px 18px;
+    background: linear-gradient(90deg, #162b23 0%, #0c1713 100%);
+    border-bottom: 1px solid var(--gold-line);
+  }
+  .detail-unlock-hero {
+    font-size: 0.96rem;
+    font-weight: 800;
+    color: var(--gold-bright);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .detail-stage {
+    position: relative;
+    height: 460px;
+    background: radial-gradient(circle at 50% 35%, #152921 0%, #060c0a 100%);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    overflow: hidden;
+    cursor: zoom-in;
+  }
+  .detail-stage img {
+    height: 100%;
+    max-width: 100%;
+    object-fit: contain;
+    object-position: bottom center;
+  }
+  .detail-overlay {
+    position: absolute;
+    inset: auto 0 0 0;
+    padding: 44px 20px 16px;
+    background: linear-gradient(180deg, transparent 0%, rgba(9, 18, 15, 0.96) 85%);
+    pointer-events: none;
+  }
+  .detail-name {
+    font-size: 1.48rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #fff;
+  }
+  .detail-role { font-size: 0.88rem; color: var(--gold); margin-top: 2px; }
+
+  .expr-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 12px 18px;
+    background: #0b1612;
+    border-top: 1px solid var(--gold-line);
+    border-bottom: 1px solid var(--gold-line);
+  }
+  .e-btn {
+    padding: 5px 11px;
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    border-radius: 5px;
+    border: 1px solid rgba(212, 176, 98, 0.25);
+    background: transparent;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .e-btn:hover {
+    border-color: var(--gold-line-strong);
+    color: var(--text-main);
+  }
+  .e-btn.active {
+    background: var(--gold);
+    color: #09120f;
+    border-color: var(--gold);
+    font-weight: 800;
+  }
+  .detail-quote {
+    padding: 15px 18px;
+    font-size: 0.92rem;
+    color: #e4ece8;
+  }
+
+  /* =========================================================
+     6. 핵심 시스템 한눈에 (2번째 탭 · 키워드 마우스오버 툴팁)
+     ========================================================= */
+  .rule-hint {
+    text-align: right;
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+  }
+  .rule-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 20px;
+  }
+  .rule-box {
+    background: var(--bg-panel);
+    border: 1px solid var(--gold-line);
+    border-radius: 12px;
+    padding: 22px;
+  }
+  .rule-box h3 {
+    font-size: 1.06rem;
+    font-weight: 800;
+    color: var(--gold-bright);
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--gold-line);
+    letter-spacing: -0.02em;
+  }
+  .spec-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+  }
+  .spec-table tr {
+    border-bottom: 1px solid rgba(212, 176, 98, 0.12);
+  }
+  .spec-table tr:last-child { border-bottom: none; }
+  .spec-table th {
+    text-align: left;
+    padding: 10px 8px 10px 0;
+    color: var(--gold);
+    font-weight: 700;
+    white-space: nowrap;
+    vertical-align: middle;
+    width: 38%;
+  }
+  .spec-table td {
+    text-align: right;
+    padding: 10px 0 10px 8px;
+    color: var(--text-main);
+    font-weight: 500;
+    word-break: keep-all;
+    line-height: 1.75;
+  }
+  .kw {
+    display: inline-block;
+    background: rgba(212, 176, 98, 0.18);
+    color: var(--gold-bright);
+    border: 1px solid rgba(212, 176, 98, 0.48);
+    padding: 1px 8px;
+    border-radius: 5px;
+    font-weight: 700;
+    font-size: 0.84rem;
+    margin: 1px 0;
+    cursor: help;
+    transition: all 0.15s;
+  }
+  .kw:hover {
+    background: rgba(212, 176, 98, 0.34);
+    border-color: var(--gold-bright);
+  }
+
+  /* =========================================================
+     7. 무대 배경 갤러리 (우측 상단 고정 위치 팝업 연동)
+     ========================================================= */
+  .sub-heading {
+    font-size: 1.06rem;
+    color: var(--gold-bright);
+    margin: 6px 0 14px;
+    padding-left: 10px;
+    border-left: 3px solid var(--gold);
+    font-weight: 800;
+  }
+  .media-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 16px;
+    margin-bottom: 34px;
+  }
+  .media-card {
+    position: relative;
+    height: 175px;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--gold-line);
+    background: #060c0a;
+    cursor: zoom-in;
+  }
+  .media-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.25s;
+  }
+  .media-card:hover img { transform: scale(1.04); }
+  .media-caption {
+    position: absolute;
+    inset: auto 0 0 0;
+    padding: 24px 12px 9px;
+    background: linear-gradient(180deg, transparent, rgba(9, 18, 15, 0.94));
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.84rem;
+    font-weight: 700;
+    pointer-events: none;
+  }
+  .media-caption span {
+    font-size: 0.72rem;
+    color: var(--gold);
+    border: 1px solid var(--gold-line);
+    padding: 1px 6px;
+    border-radius: 4px;
+  }
+
+  /* =========================================================
+     8. 플레이 미리보기
+     ========================================================= */
+  .demo-wrap {
+    max-width: 820px;
+    margin: 0 auto;
+    background: var(--bg-panel);
+    border: 1px solid var(--gold-line);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .demo-stage {
+    position: relative;
+    height: 400px;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+  }
+  .demo-stage::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(9,18,15,0.2) 0%, rgba(9,18,15,0.88) 100%);
+    pointer-events: none;
+  }
+  .demo-char {
+    position: relative;
+    z-index: 2;
+    height: 360px;
+    max-width: 90%;
+    object-fit: contain;
+    filter: drop-shadow(0 6px 18px rgba(0,0,0,0.85));
+  }
+  .demo-body { padding: 20px; border-top: 1px solid var(--gold-line); }
+  .demo-name { font-weight: 800; color: var(--gold-bright); margin-bottom: 6px; font-size: 1.02rem; }
+  .demo-text { font-size: 0.92rem; color: var(--text-main); min-height: 56px; margin-bottom: 14px; white-space: pre-line; }
+  .demo-btns { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
+  .d-choice {
+    text-align: left;
+    padding: 10px 14px;
+    background: var(--bg-card);
+    border: 1px solid var(--gold-line);
+    border-radius: 8px;
+    color: var(--text-main);
+    font-family: var(--font-sans);
+    font-size: 0.88rem;
+    cursor: pointer;
+  }
+  .d-choice:hover { border-color: var(--gold-bright); background: rgba(212, 176, 98, 0.14); }
+  .hud-box {
+    background: #060c0a;
+    border: 1px solid var(--gold-line);
+    border-radius: 8px;
+    padding: 11px 14px;
+    font-family: 'Consolas', 'Malgun Gothic', monospace;
+    font-size: 0.82rem;
+    color: #d7e2dc;
+    line-height: 1.7;
+  }
+</style>
+</head>
+<body>
+
+<!-- 첫 화면 풀스크린 표지 -->
+<div id="cover-screen">
+  <div class="cover-frame">
+    <h1 class="cover-title">모험도 여행도 귀찮아서 길드를 샀습니다.</h1>
+    <div class="cover-divider"></div>
+    <button class="cover-guide" onclick="dismissCover()" aria-label="길드 입장하기">
+      <span class="cover-guide-text"> 클릭이나 드래그로 길드 입장</span>
+      <span class="gold-arrow-circle">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="12" y1="5" x2="12" y2="19"></line>
+          <polyline points="19 12 12 19 5 12"></polyline>
+        </svg>
+      </span>
+    </button>
+  </div>
+</div>
+
+<!-- 마우스오버 이미지 확대 팝업 (인물: 우측 하단 / 배경: 우측 상단 고정) -->
+<div id="img-zoom-pop" class="zoom-large">
+  <img id="zoom-target-img" src="" alt="원본 미리보기">
+  <div id="img-zoom-caption"></div>
+</div>
+
+<!-- 공용 마우스오버 설명 툴팁 (해금 단계 & 핵심 시스템 키워드) -->
+<div id="kw-tooltip">
+  <div id="kw-tooltip-title"></div>
+  <div id="kw-tooltip-desc"></div>
+</div>
+
+<!-- 메인 콘텐츠 -->
+<header class="banner">
+  <button class="reopen-cover" onclick="reopenCover()">📖 표지 다시보기</button>
+  <h1>모험도 여행도 귀찮아서 길드를 샀습니다.</h1>
+</header>
+
+<div class="crack-banner-wrap">
+  <a href="https://share.crack.wrtn.ai/3avp4px" target="_blank" rel="noopener noreferrer" class="crack-banner-link">
+    <span>⚔️ 크랙 본편으로 돌아가기</span>
+    <span>플레이 입장 →</span>
+  </a>
+</div>
+
+<nav class="tabs">
+  <button class="tab-btn active" onclick="openTab('chars', this)">🎭 등장인물 &amp; 해금조건</button>
+  <button class="tab-btn" onclick="openTab('rules', this)">📜 핵심 시스템 한눈에</button>
+  <button class="tab-btn" onclick="openTab('media', this)">🖼️ 무대 배경</button>
+  <button class="tab-btn" onclick="openTab('demo', this)">🎮 플레이 미리보기</button>
+</nav>
+
+<main class="container">
+
+  <!-- 1. 등장인물 갤러리 -->
+  <section id="panel-chars" class="panel active">
+    <div class="unlock-overview">
+      <div class="unlock-overview-title">🔓 전체 인물 해금 조건 한눈에 보기 — 왜 중요한가요?</div>
+      <p class="unlock-overview-desc">
+        폭군 위리성의 주화입마로 왕국이 붕괴된 뒤, 왼팔을 잃은 폐품업자 '스케빈저'가 거액의 빚을 안고 낡은 길드를 매입하며 시작되는 길드 운영 &amp; 세력 쟁탈 시나리오입니다. 채무 상환(골드), 길드 영향력(%), 봉인 단계(8단)에 맞춰 동료 합류와 세력 사건이 순차적으로 열립니다.
+      </p>
+      <div class="unlock-steps-hint">💡 아래 각 단계 뱃지 위에 마우스를 올리면 세부 해금·진행 내용이 표시됩니다</div>
+      <div class="unlock-steps">
+        <span class="u-step tip-item" data-tip="📋 길드 시작과 함께 합류하는 기본 동료입니다.\n• '린' 플로랜스: 성실한 접수원. 의뢰 중개, 요리, 19:00 정산을 전담합니다.\n• 🐺 락랑: 평소엔 투명 상태로 곁을 지키다 전투·호위·성교 시 거대 푸른 늑대로 실체화합니다.">✨ <strong>초기 합류:</strong> 린 · 락랑</span>
+        <span class="u-arrow">➜</span>
+        <span class="u-step tip-item" data-tip="💰 빚 10,000G 상환 달성 시 해산되었던 전담 파티 '청랑'이 해금됩니다.\n• ⚔️ 차수연·시리안·아사코·포츠 4인 중 선두 1인이 먼저 길드를 찾아와 합류한 뒤, 나머지 3인을 순차 규합해 전담 전투 파티를 완성합니다.\n• ☯️ 봉인 카운트다운 1단 진행.">💰 <strong>상환 1만G↑:</strong> 청랑 4인 (차수연·시리안·아사코·포츠)</span>
+        <span class="u-arrow">➜</span>
+        <span class="u-step tip-item" data-tip="💎 빚 25,000G 상환 달성 시 채권자인 상권 재벌 '사루비아'가 직접 길드를 찾아옵니다.\n• 💼 빚 탕감은 불가하며 정기 수금 압박을 가하지만, 5만G 완제 후 암살 위기를 거쳐 든든한 재정 물주로 합류합니다.">💎 <strong>상환 2.5만G↑:</strong> 사루비아</span>
+        <span class="u-arrow">➜</span>
+        <span class="u-step tip-item" data-tip="🤠 빚 30,000G 상환 달성 시 자칭 보안관 카우보이 '비토'가 등장합니다.\n• 🌹 여성에게만 매너를 차리는 호색한으로, 청랑 멤버들과 얽히며 길드장과 신경전을 벌입니다.\n• ☯️ 봉인 카운트다운 3단 진행.">🤠 <strong>상환 3만G↑:</strong> 비토</span>
+        <span class="u-arrow">➜</span>
+        <span class="u-step tip-item" data-tip="🏛️ 50,000G 완제(스탯 2 진입) 후 길드 영향력(%) 구간이 열립니다.\n• 🕯️ 영향력 30%↑: 이단 주교 '소율' 등장 → 검거 및 교단 와해로 야간 습격 종식 (+30%, 누적 60%).\n• 🧪 영향력 60%↑: 섭정 '엘윈' 등장 → 린의 특이체질을 노리는 음모를 저지하고 실각시킵니다 (+40%, 누적 100%).">🏛️ <strong>영향력 30%↑ / 60%↑:</strong> 소율 → 엘윈</span>
+        <span class="u-arrow">➜</span>
+        <span class="u-step tip-item" data-tip="☯️ 상환 1만G 단위(+1~5단)와 스탯 2 세력 격파(+6~8단)가 모두 완료되면 8단 봉인이 해제됩니다.\n• 👑 왕국 붕괴의 원흉인 폭군 '위리성'의 주화입마가 재각성해 대화 불가의 재해급 파괴력으로 폭주하며 최종 결전에 돌입합니다.">☯️ <strong>봉인 8단:</strong> 위리성</span>
+      </div>
+    </div>
+
+    <p class="char-tab-guide">🎭 좌측 목록에 마우스를 올리면 인물이 전환되고, 🎨 감정 태그는 클릭으로 변경됩니다</p>
+
+    <div class="filter-row">
+      <button class="f-btn active" onclick="filterChar('all', this)">🌟 전체 (12)</button>
+      <button class="f-btn" onclick="filterChar('guild', this)">🛡️ 길드 · 청랑 (5)</button>
+      <button class="f-btn" onclick="filterChar('rival', this)">⚔️ 적대 · 라이벌 (5)</button>
+      <button class="f-btn" onclick="filterChar('beast', this)">🐺 소환수 · 권능 (2)</button>
+    </div>
+
+    <div class="char-split">
+      <!-- 좌측 세로 인물 목록 -->
+      <div class="char-sidebar" id="char-sidebar"></div>
+
+      <!-- 우측 대형 일러스트 & 정보 -->
+      <div class="char-detail">
+        <div class="detail-top-banner">
+          <div class="detail-unlock-hero" id="detail-unlock"></div>
+          <span class="roster-code" id="detail-code"></span>
+        </div>
+        <div class="detail-stage zoomable" data-zoom="large" id="detail-stage">
+          <img id="detail-img" src="" alt="캐릭터 일러스트">
+          <div class="detail-overlay">
+            <div class="detail-name" id="detail-name"></div>
+            <div class="detail-role" id="detail-role"></div>
+          </div>
+        </div>
+        <div class="expr-strip" id="detail-exprs"></div>
+        <div class="detail-quote" id="detail-quote"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. 핵심 시스템 한눈에 (키워드 마우스오버 툴팁 적용) -->
+  <section id="panel-rules" class="panel">
+    <div class="rule-hint">💡 강조된 키워드 위에 마우스를 올리면 상세 능력 설명이 표시됩니다</div>
+    <div class="rule-grid">
+      <div class="rule-box">
+        <h3>⚙️ 주인공 '스케빈저'</h3>
+        <table class="spec-table">
+          <tr>
+            <th>🏷️ 전직 / 현직</th>
+            <td>
+              <span class="kw tip-item" data-tip="🗑️ 고철과 고대 부품의 가치를 꿰뚫어 보는 전직 폐품 감별사입니다.\n• 낮 시간대 폐품장에서 고수익을 창출하며 극심한 쥐 혐오증을 지니고 있습니다.">폐품업자</span> /
+              <span class="kw tip-item" data-tip="🏛️ 거액의 빚 50,000G을 안고 낡은 길드를 매입한 길드장입니다.\n• 귀차니즘 성향으로 직접 출격은 자제하고 접수원 린과 전담파티 청랑을 운용합니다.">길드장</span>
+            </td>
+          </tr>
+          <tr>
+            <th>👁️ 핵심 스킬</th>
+            <td>
+              <span class="kw tip-item" data-tip="👁️ 사물의 진가와 숨겨진 결함, 인물의 미세한 신체 반응(심박·홍조 등)까지 단번에 포착하는 최상급 감정·관찰 능력입니다.">안목 S</span> ·
+              <span class="kw tip-item" data-tip="🔧 증기·마도공학 기기를 독자적으로 개조하고 오토메일 의수를 직접 정비·개량할 수 있는 공학 지식입니다.">과학 A</span> · 호신 C
+            </td>
+          </tr>
+          <tr>
+            <th>📖 무한마나</th>
+            <td>
+              <span class="kw tip-item" data-tip="📖 정통 주문 재능 F를 대체하는 특수 마도구입니다.\n• 수기 마법, 종이새 편지 발송, 간단한 정보 조회 및 미약한 현실 조작을 구현합니다.">마법수첩</span> ·
+              <span class="kw tip-item" data-tip="🐺 평소엔 아사코 외 누구도 감지 못 하는 투명 상태로 곁을 지키다, 전투·호위·성교 개시 즉시 거대한 푸른 마나 늑대로 실체화합니다.">소환수 락랑</span> (K)
+            </td>
+          </tr>
+          <tr>
+            <th>🦾 의수 / 기공</th>
+            <td>
+              <span class="kw tip-item" data-tip="🦾 잃어버린 왼팔을 대신하는 독자 제작 기계 의수입니다.\n• 철갑탄 사격과 전격 충전이 가능하며, 늑대의 저주 봉인 구역 안에서도 순수 물리력으로 가동됩니다.">오토메일 건틀렛</span> ·
+              <span class="kw tip-item" data-tip="⚡ 안목 S와 기공 순환을 결합해 상대의 급소와 약점을 꿰뚫는 간파술입니다.\n• 단, 과용할 경우 즉시 극심한 두통과 코피가 발생합니다.">파훼안</span>
+            </td>
+          </tr>
+          <tr>
+            <th>⛓️ 늑대의 저주</th>
+            <td>
+              <span class="kw tip-item" data-tip="⛓️ 소유자나 대리인의 직접 소통(말·손짓·글·표식)을 통한 허가 없이 모든 입구의 문턱을 넘으면 마나·수첩·파훼안·락랑이 전면 봉인됩니다.\n• 문턱에서 한 걸음 물러나거나 내부 허가를 받으면 즉시 복구됩니다.">무허가 입구 진입 시</span> 능력 봉인
+            </td>
+          </tr>
+        </table>
+      </div>
+
+      <div class="rule-box">
+        <h3>📈 해금 및 진행 단계</h3>
+        <table class="spec-table">
+          <tr>
+            <th>💰 상환 1만G↑</th>
+            <td><span class="kw tip-item" data-tip="⚔️ 상환 10,000G 달성 시 해산되었던 전담 파티 '청랑' 멤버 4인(차수연·시리안·아사코·포츠) 중 선두 1인이 먼저 길드를 찾아와 영입되며 나머지 3인을 순차 규합합니다.">전담파티 '청랑'</span> 해금</td>
+          </tr>
+          <tr>
+            <th>💎 상환 2.5만G↑</th>
+            <td><span class="kw tip-item" data-tip="💎 상권을 장악한 5만G 채권자 재벌 사루비아가 직접 길드를 방문해 수금과 압박을 시작합니다.\n• 빚 탕감은 불가하며 5만G 완제 후 암살 위기를 거쳐 핵심 물주로 합류합니다.">재벌 '사루비아'</span> 등장</td>
+          </tr>
+          <tr>
+            <th>🤠 상환 3만G↑</th>
+            <td><span class="kw tip-item" data-tip="🤠 여성에게만 매너를 차리는 호색한 카우보이(자칭 보안관) 비토가 등장해 청랑 멤버들에게 작업을 걸며 길드장과 신경전을 벌입니다.">카우보이 '비토'</span> 등장</td>
+          </tr>
+          <tr>
+            <th>🏁 상환 5만G 완제</th>
+            <td><span class="kw tip-item" data-tip="🏁 50,000G 채무 완제 시 스탯 1이 종료되고 길드 영향력(0~100%) 경쟁 구간인 스탯 2로 진입합니다.\n• 이때부터 주인공의 과거사와 위리성의 원한이 본격적으로 드러납니다.">스탯 2 진입</span> (영향력 구간)</td>
+          </tr>
+          <tr>
+            <th>🏛️ 영향력 30 / 60 / 100%</th>
+            <td>
+              <span class="kw tip-item" data-tip="💎 스탯 2 ①단계(+30%): 암살 위기에 처한 사루비아를 보호하고 빈민가에 은신시켜 든든한 물주로 영입합니다.">사루비아</span> →
+              <span class="kw tip-item" data-tip="🕯️ 스탯 2 ②단계(+30%, 누적 60%): 밤마다 이단 광신도를 보내던 허수아비 교주 소율을 검거해 교단을 와해시킵니다.">소율</span> →
+              <span class="kw tip-item" data-tip="🧪 스탯 2 ③단계(+40%, 누적 100%): 린의 특이체질을 노리고 매각을 압박하는 섭정 엘윈을 저지하고 실각시킵니다.">엘윈</span>
+            </td>
+          </tr>
+          <tr>
+            <th>☯️ 8단 도달</th>
+            <td><span class="kw tip-item" data-tip="👑 상환 1만G 단위(+1~5단)와 스탯 2 세력 격파(+6~8단)로 봉인이 모두 풀리면, 주화입마가 재각성한 폭군 위리성과 최종 결전이 벌어집니다.">폭군 '위리성'</span> 최종 결전</td>
+          </tr>
+        </table>
+      </div>
+
+      <div class="rule-box">
+        <h3>🕰️ 일일 운영 루틴</h3>
+        <table class="spec-table">
+          <tr>
+            <th>🌅 아침 ~ 점심</th>
+            <td>
+              <span class="kw tip-item" data-tip="📋 성실한 접수원 린이 길드를 개장하고 의뢰를 접수하며 내부 살림을 도맡습니다.">린 접수</span> ·
+              <span class="kw tip-item" data-tip="🗑️ 주인공이 직접 폐품장으로 나가 안목 S로 쓸만한 고철과 부품을 감별해 일일 골드 수익을 올립니다.">폐품장 수익</span> 창출
+            </td>
+          </tr>
+          <tr>
+            <th>☀️ 오후 시간대</th>
+            <td>
+              <span class="kw tip-item" data-tip="📜 길드를 찾아온 다양한 의뢰인과 해금 조건을 달성한 주요 인물들이 길드 문을 열고 등장하는 시간대입니다.">의뢰인</span> ·
+              <span class="kw tip-item" data-tip="🔔 상환 금액이나 영향력 조건이 충족되면 강제 등장 컷인이 발동해 새로운 인연이나 사건이 찾아옵니다.">해금 인물</span> 방문
+            </td>
+          </tr>
+          <tr>
+            <th>🌆 19:00 마감</th>
+            <td>
+              <span class="kw tip-item" data-tip="🌆 19:00가 되면 길드 영업을 종료하고 린과 함께 하루 동안 모은 수익을 정산합니다.">길드 폐장</span> ·
+              <span class="kw tip-item" data-tip="💰 보유 골드는 누적되며 자동 차감되지 않습니다. 정산 시 원하는 금액만큼 수동으로 채무를 상환할 수 있습니다.">일일 정산</span>
+            </td>
+          </tr>
+          <tr>
+            <th>🌙 밤 시간대</th>
+            <td><span class="kw tip-item" data-tip="🌙 매일 19:00 이후 도시에 이단 광신도 말단이 출몰하며 일차가 지날수록 수위가 높아집니다.\n• 이단 주교 소율을 검거하면 야간 습격이 종식됩니다.">이교도 출몰</span> (소율 검거 시 종료)</td>
+          </tr>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 무대 배경 갤러리 (우측 상단 고정 위치 팝업 적용) -->
+  <section id="panel-media" class="panel">
+    <div class="sub-heading">🏰 무대 배경 (BG 1 ~ 12)</div>
+    <div class="media-grid" id="bg-grid"></div>
+  </section>
+
+  <!-- 4. 플레이 미리보기 -->
+  <section id="panel-demo" class="panel">
+    <div class="demo-wrap">
+      <div class="demo-stage" id="d-bg" style="background-image:url('https://raw.githubusercontent.com/mhd-L/mhd/refs/heads/main/BG/1.png');">
+        <img id="d-char" class="demo-char" src="https://raw.githubusercontent.com/mhd-L/mhd/refs/heads/main/A/2.png" alt="캐릭터">
+      </div>
+      <div class="demo-body">
+        <div class="demo-name" id="d-name">린 플로랜스</div>
+        <div class="demo-text" id="d-text"></div>
+        <div class="demo-btns" id="d-btns"></div>
+        <div class="hud-box" id="d-hud"></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+  const BASE = 'https://raw.githubusercontent.com/mhd-L/mhd/refs/heads/main';
+
+  /* =========================================================
+     표지 클릭 / 드래그 / 휠 열기 로직
+     ========================================================= */
+  const cover = document.getElementById('cover-screen');
+  let startY = null;
+  let startX = null;
+  let dragging = false;
+
+  function dismissCover() {
+    cover.style.transform = '';
+    cover.classList.add('dismissed');
+  }
+  function reopenCover() {
+    cover.classList.remove('dismissed');
+  }
+
+  cover.addEventListener('mousedown', (e) => {
+    if (e.target.closest('button')) return;
+    dragging = true;
+    startY = e.clientY;
+    startX = e.clientX;
+    cover.style.transition = 'none';
+  });
+
+  window.addEventListener('mousemove', (e) => {
+    if (!dragging) return;
+    const dy = e.clientY - startY;
+    const dx = e.clientX - startX;
+    if (dy < 0) {
+      cover.style.transform = `translateY(${dy}px)`;
+    } else if (Math.abs(dx) > 10) {
+      cover.style.transform = `translateX(${dx}px)`;
+    }
+  });
+
+  window.addEventListener('mouseup', (e) => {
+    if (!dragging) return;
+    dragging = false;
+    cover.style.transition = '';
+    const dy = e.clientY - startY;
+    const dx = e.clientX - startX;
+    if (Math.hypot(dx, dy) < 8 || dy < -60 || Math.abs(dx) > 80) {
+      dismissCover();
+    } else {
+      cover.style.transform = '';
+    }
+  });
+
+  cover.addEventListener('wheel', (e) => {
+    if (e.deltaY > 25) dismissCover();
+  }, { passive: true });
+
+  cover.addEventListener('touchstart', (e) => {
+    startY = e.touches[0].clientY;
+  }, { passive: true });
+  cover.addEventListener('touchend', (e) => {
+    if (startY !== null && startY - e.changedTouches[0].clientY > 60) {
+      dismissCover();
+    }
+    startY = null;
+  });
+
+  /* =========================================================
+     마우스오버 이미지 확대 팝업 (인물: 우측 하단 / 배경: 우측 상단 고정)
+     ========================================================= */
+  const zoomPop = document.getElementById('img-zoom-pop');
+  const zoomImg = document.getElementById('zoom-target-img');
+  const zoomCap = document.getElementById('img-zoom-caption');
+
+  document.addEventListener('mouseover', (e) => {
+    const target = e.target.closest('.zoomable');
+    if (!target) return;
+    const imgEl = target.tagName === 'IMG' ? target : target.querySelector('img');
+    if (!imgEl || !imgEl.src) return;
+
+    zoomPop.className = target.dataset.zoom === 'bg' ? 'zoom-bg' : 'zoom-large';
+    zoomImg.src = imgEl.src;
+    zoomCap.textContent = target.dataset.caption || imgEl.alt || '';
+    zoomPop.style.display = 'flex';
+  });
+
+  document.addEventListener('mouseout', (e) => {
+    const target = e.target.closest('.zoomable');
+    if (!target) return;
+    if (!target.contains(e.relatedTarget)) {
+      zoomPop.style.display = 'none';
+    }
+  });
+
+  /* =========================================================
+     공용 마우스오버 툴팁 (해금 로드맵 뱃지 & 핵심 시스템 키워드)
+     ========================================================= */
+  const kwTooltip = document.getElementById('kw-tooltip');
+  const kwTitle = document.getElementById('kw-tooltip-title');
+  const kwDesc = document.getElementById('kw-tooltip-desc');
+
+  function positionTooltip(boxEl, clientX, clientY, offset = 18) {
+    const rect = boxEl.getBoundingClientRect();
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+
+    let left = clientX + offset;
+    let top = clientY + offset;
+
+    if (left + rect.width > vw - 14) {
+      left = clientX - rect.width - offset;
+    }
+    if (left < 14) left = 14;
+
+    if (top + rect.height > vh - 14) {
+      top = clientY - rect.height - offset;
+    }
+    if (top < 14) top = 14;
+
+    boxEl.style.left = `${left}px`;
+    boxEl.style.top = `${top}px`;
+  }
+
+  document.addEventListener('mouseover', (e) => {
+    const tipEl = e.target.closest('.tip-item');
+    if (!tipEl || !tipEl.dataset.tip) return;
+    kwTitle.textContent = tipEl.textContent.trim().replace(/\s+/g, ' ');
+    kwDesc.textContent = tipEl.dataset.tip;
+    kwTooltip.style.display = 'block';
+    positionTooltip(kwTooltip, e.clientX, e.clientY, 18);
+  });
+
+  document.addEventListener('mousemove', (e) => {
+    if (kwTooltip.style.display === 'block') {
+      positionTooltip(kwTooltip, e.clientX, e.clientY, 18);
+    }
+  });
+
+  document.addEventListener('mouseout', (e) => {
+    const tipEl = e.target.closest('.tip-item');
+    if (!tipEl) return;
+    if (!tipEl.contains(e.relatedTarget)) {
+      kwTooltip.style.display = 'none';
+    }
+  });
+
+  /* =========================================================
+     캐릭터 & 배경 데이터
+     ========================================================= */
+  const EXPR = {
+    1:'기본', 2:'웃음', 3:'정색', 4:'당황', 5:'놀람',
+    6:'짜증', 7:'글썽', 8:'눈물', 9:'부끄', 10:'키스', 11:'전투',
+    12:'공격1', 13:'방어1/공2', 14:'공격3', 15:'방어1', 16:'방어2'
+  };
+
+  const CHARS = [
+    { code:'A', name:"'린' 플로랜스", group:'guild', unlock:'✨ 초기 합류', tagType:'init', role:'접수원 · 성감대: 귀', exprs:[1,2,3,4,5,6,7,8,9,10], quote:'"길드장님, 오늘도 파이팅이에요! 자, 여기 따뜻한 차에요."' },
+    { code:'B', name:'차수연', group:'guild', unlock:'🔓 상환 1만G↑ 해금', tagType:'gold', role:'청랑 · 권법가 · 성감대: 옆구리', exprs:[1,2,3,4,5,6,7,8,9,10,11], quote:'"대감께서 명하신다면 소녀가 앞장서겠소!"' },
+    { code:'C', name:'시리안', group:'guild', unlock:'🔓 상환 1만G↑ 해금', tagType:'gold', role:'청랑 리더 · 중기사 · 성감대: 겨드랑이', exprs:[1,2,3,4,5,6,7,8,9,10,11], quote:'"전열 방어는 제게 맡겨주십시오, 마스터."' },
+    { code:'D', name:'아사코', group:'guild', unlock:'🔓 상환 1만G↑ 해금', tagType:'gold', role:'청랑 · 성녀힐러 · 성감대: 전신', exprs:[1,2,3,4,5,6,7,8,9,10,11], quote:'"우후후… 주인께서 원하면 어떤 약이든 놓아드릴게요."' },
+    { code:'E', name:'포츠', group:'guild', unlock:'🔓 상환 1만G↑ 해금', tagType:'gold', role:'청랑 · 기관공 · 성감대: 유두', exprs:[1,2,3,4,5,6,7,8,9,10,11], quote:'"히익…! 대, 대장… 포드 정비는 끝났어요…."' },
+    { code:'F', name:'사루비아', group:'rival', unlock:'🔓 상환 2.5만G↑ 해금', tagType:'gold', role:'상권 재벌 · 채권자 · 성감대: 허벅지', exprs:[1,2,3,4,5,6,7,8,9,10], quote:'"시, 시끄러워! 이건 그저 투자일 뿐이야!"' },
+    { code:'G', name:'비토', group:'rival', unlock:'🔓 상환 3만G↑ 해금', tagType:'gold', role:'카우보이 · 자칭 보안관', exprs:[1,2,3,4,5,6,7,8,9,10,11], quote:'"어이, 스케빈저. 오늘도 쓰레기통을 뒤지시나?"' },
+    { code:'H', name:'소율', group:'rival', unlock:'🔓 영향력 30%↑ 해금', tagType:'gold', role:'이단 주교 · 성감대: 배꼽', exprs:[1,2,3,4,5,6,7,8,9,10], quote:'"방해하지 마. 이건 구원이야. …거긴 만지지 마."' },
+    { code:'I', name:'엘윈', group:'rival', unlock:'🔓 영향력 60%↑ 해금', tagType:'gold', role:'정부 섭정 · 과학자 · 성감대: 엉덩이', exprs:[1,2,3,4,5,6,7,8,9,10,11], quote:'"반갑습니다, 여러분. 저는 엘윈, 이 정부의 섭정이죠."' },
+    { code:'J', name:'위리성', group:'rival', unlock:'☯️ 봉인 8단 도달', tagType:'danger', role:'주화입마 폭군 · 최종 결전', exprs:[1,11,12,13], quote:'"비켜라. 내 앞을 막지 마시오."' },
+    { code:'K', name:'락랑', group:'beast', unlock:'🐺 초기 소환수', tagType:'init', role:'거대 푸른 마나 늑대', exprs:[1,11], quote:'"크르릉—! (투명화를 해제하며 실체화한다)"' },
+    { code:'L', name:'인랑', group:'beast', unlock:'⚡ 1회 사망 시 해금', tagType:'danger', role:'락랑 결합 권능 폼', exprs:[1,11,12,13,14,15,16], quote:'"푸른 불꽃과 함께 늑대 전사가 강림한다."' }
+  ];
+
+  const BGS = [
+    [1,'길드'],[2,'던전'],[3,'마을'],[4,'바다'],[5,'밤거리'],[6,'야외'],
+    [7,'파괴된 폐허'],[8,'소율의 의식장'],[9,'엘윈의 실험장'],[10,'빈민가'],[11,'폐품장'],[12,'단두대']
+  ];
+
+  let activeCode = 'A';
+
+  function renderChars(filter='all') {
+    const list = CHARS.filter(c => filter === 'all' || c.group === filter);
+    const sidebar = document.getElementById('char-sidebar');
+
+    sidebar.innerHTML = list.map(c => `
+      <button class="roster-item ${c.code === activeCode ? 'active' : ''}" id="ritem-${c.code}"
+              onmouseenter="selectChar('${c.code}')" onclick="selectChar('${c.code}')">
+        <img class="roster-thumb" src="${BASE}/${c.code}/${c.exprs[0]}.png" alt="${c.name}" loading="lazy">
+        <div class="roster-meta">
+          <span class="unlock-tag ${c.tagType}">${c.unlock}</span>
+          <div class="roster-name-row">
+            <span class="roster-name">${c.name}</span>
+            <span class="roster-code">CODE ${c.code}</span>
+          </div>
+        </div>
+      </button>
+    `).join('');
+
+    if (!list.some(c => c.code === activeCode) && list.length > 0) {
+      selectChar(list[0].code);
+    } else {
+      selectChar(activeCode);
+    }
+  }
+
+  function selectChar(code) {
+    if (activeCode === code && document.getElementById('detail-name').textContent !== '') return;
+    activeCode = code;
+    document.querySelectorAll('.roster-item').forEach(el => el.classList.remove('active'));
+    const curBtn = document.getElementById(`ritem-${code}`);
+    if (curBtn) curBtn.classList.add('active');
+
+    const c = CHARS.find(item => item.code === code);
+    if (!c) return;
+
+    document.getElementById('detail-unlock').innerHTML = `<span class="unlock-tag ${c.tagType}">${c.unlock}</span>`;
+    document.getElementById('detail-code').textContent = `CODE · ${c.code}`;
+    document.getElementById('detail-name').textContent = c.name;
+    document.getElementById('detail-role').textContent = c.role;
+    document.getElementById('detail-quote').textContent = c.quote;
+
+    const firstExpr = c.exprs[0];
+    const imgEl = document.getElementById('detail-img');
+    imgEl.src = `${BASE}/${c.code}/${firstExpr}.png`;
+    document.getElementById('detail-stage').dataset.caption = `${c.name} — ${EXPR[firstExpr]}`;
+
+    document.getElementById('detail-exprs').innerHTML = c.exprs.map((n, i) => `
+      <button class="e-btn ${i===0?'active':''}" onclick="setExpr(this,'${c.code}',${n},'${c.name.replace(/'/g,"\\'")}')">${EXPR[n]}</button>
+    `).join('');
+  }
+
+  function setExpr(btn, code, num, charName) {
+    btn.parentElement.querySelectorAll('.e-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const newSrc = `${BASE}/${code}/${num}.png`;
+    document.getElementById('detail-img').src = newSrc;
+    const stage = document.getElementById('detail-stage');
+    stage.dataset.caption = `${charName} — ${EXPR[num]}`;
+  }
+
+  function filterChar(group, btn) {
+    document.querySelectorAll('.f-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderChars(group);
+  }
+
+  function renderMedia() {
+    document.getElementById('bg-grid').innerHTML = BGS.map(([id, name]) => `
+      <div class="media-card zoomable" data-zoom="bg" data-caption="🏰 배경 · ${name} (BG/${id})">
+        <img src="${BASE}/BG/${id}.png" alt="${name}" loading="lazy">
+        <div class="media-caption">${name} <span>BG/${id}</span></div>
+      </div>
+    `).join('');
+  }
+
+  function openTab(id, btn) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    document.getElementById(`panel-${id}`).classList.add('active');
+  }
+
+  /* 플레이 미리보기 */
+  let st = { t:1, day:1, time:'09:00', loc:'길드', wolf:'투명한 채 구석 경계', gold:5000, paid:0, inf:0, seal:0, unlocked:false };
+  const SCENES = {
+    s1: {
+      bg:`${BASE}/BG/1.png`, img:`${BASE}/A/2.png`, name:'린 플로랜스',
+      text:'린 : "안녕하세요, 길드장님. 린 플로랜스입니다. {{user}} 길드장님의 길드 접수원으로 함께 일하게 되었습니다."',
+      choices:[
+        { txt:'1. 🗑️ 폐품장으로 나가 고철을 감별한다 (+2,500G)', go:'s2' },
+        { txt:'2. 🍵 소파에 누워 린이 내온 홍차를 마신다', go:'s3' },
+        { txt:'3. 🔓 10,000G 상환 달성 시점(청랑 해금) 보기', go:'s4' }
+      ]
+    },
+    s2: {
+      bg:`${BASE}/BG/11.png`, img:`${BASE}/BT/6.png`, name:'폐품장 · 안목 S',
+      text:'녹슨 증기 배관 사이에서 쓸만한 마도공학 부품을 골라내 수익을 올렸다.',
+      fn:()=>{ st.t++; st.time='12:00'; st.loc='폐품장'; st.gold+=2500; },
+      choices:[
+        { txt:'1. 🏰 길드로 복귀해 린에게 보고한다', go:'s1' },
+        { txt:'2. 🔓 10,000G 상환 달성 시점 보기', go:'s4' }
+      ]
+    },
+    s3: {
+      bg:`${BASE}/BG/1.png`, img:`${BASE}/BT/15.png`, name:'린 플로랜스',
+      text:'린 : "자, 여기 따뜻한 차예요. 소파도 깨끗이 닦아두었답니다!"',
+      fn:()=>{ st.t++; st.time='10:30'; st.loc='길드'; },
+      choices:[
+        { txt:'1. 🗑️ 폐품장으로 나간다 (+2,500G)', go:'s2' },
+        { txt:'2. 🔄 처음 장면으로', go:'s1' }
+      ]
+    },
+    s4: {
+      bg:`${BASE}/BG/1.png`, img:`${BASE}/C/1.png`, name:'시리안 (청랑)',
+      text:'시리안 : "전열 방어는 제게 맡겨주십시오, 마스터. 전담 파티 \'청랑\'의 검을 바치겠습니다."',
+      fn:()=>{ st.t++; st.time='15:00'; st.loc='길드'; st.paid=10000; st.seal=1; st.unlocked=true; },
+      choices:[
+        { txt:'1. 🔄 처음 화면으로 돌아가기', go:'s1' }
+      ]
+    }
+  };
+
+  function play(k) {
+    const sc = SCENES[k];
+    if (sc.fn) sc.fn();
+    document.getElementById('d-bg').style.backgroundImage = `url('${sc.bg}')`;
+    document.getElementById('d-char').src = sc.img;
+    document.getElementById('d-name').textContent = sc.name;
+    document.getElementById('d-text').textContent = sc.text;
+    document.getElementById('d-btns').innerHTML = sc.choices.map(c => `<button class="d-choice" onclick="play('${c.go}')">${c.txt}</button>`).join('');
+
+    const row3 = st.unlocked
+      ? `📋 접수원:린 ⚔️ 시리안 | 🔒 다음 해금(상환 2.5만G 달성시 🔓) | 🔔 ✨해금:청랑|시리안✨`
+      : `📋 접수원:린 | 🔒 다음 해금(상환 1만G 달성시 🔓) | 🔕 해금:대기중`;
+    document.getElementById('d-hud').innerHTML = `
+      🕰️ T${st.t} - ${st.day}일차 ${st.time} | 📍 ${st.loc} | 🐺 ${st.wolf} | 💪 🟢허용<br>
+      💰 보유 ${st.gold.toLocaleString()}G | 📉 상환 ${st.paid.toLocaleString()} / 50,000G | 🏛️ 영향력 ${st.inf}% | ☯️ ${st.seal}/8단<br>
+      ${row3}<br>
+      🎯 ${st.unlocked ? '낯선 방문객의 기척' : '낡은 길드 운영 시작'}
+    `;
+  }
+
+  renderChars();
+  renderMedia();
+  play('s1');
+</script>
+</body>
+</html>
