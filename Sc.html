@@ -34,12 +34,16 @@
     -webkit-font-smoothing: antialiased;
   }
 
+  .crack-banner-wrap {
+    max-width: 1140px;
+    margin: 24px auto 8px;
+    padding: 0 20px;
+  }
   .crack-banner-link {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    max-width: 1100px;
-    margin: 0 auto 24px;
+    width: 100%;
     padding: 14px 22px;
     border-radius: 10px;
     border: 1px solid var(--gold-line-strong);
@@ -53,7 +57,6 @@
     background: var(--gold);
     color: #09120f;
   }
-</style>
 
   /* =========================================================
      1. 첫 화면 풀스크린 표지
@@ -287,7 +290,7 @@
     justify-content: center;
     gap: 10px;
     flex-wrap: wrap;
-    margin: -20px auto 30px;
+    margin: 22px auto 30px;
     padding: 0 16px;
     position: relative;
     z-index: 10;
@@ -802,10 +805,6 @@
 </style>
 </head>
 <body>
-<a href="여기에_본인_크랙_작품_URL_입력" target="_blank" rel="noopener noreferrer" class="crack-banner-link">
-  <span>⚔️ 크랙 본편으로 돌아가기</span>
-  <span>플레이 입장 →</span>
-</a>
 
 <!-- 첫 화면 풀스크린 표지 -->
 <div id="cover-screen">
@@ -813,7 +812,7 @@
     <h1 class="cover-title">모험도 여행도 귀찮아서 길드를 샀습니다.</h1>
     <div class="cover-divider"></div>
     <button class="cover-guide" onclick="dismissCover()" aria-label="길드 입장하기">
-      <span class="cover-guide-text">클릭이나 드래그로 길드 입장</span>
+      <span class="cover-guide-text"> 클릭이나 드래그로 길드 입장</span>
       <span class="gold-arrow-circle">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <line x1="12" y1="5" x2="12" y2="19"></line>
@@ -841,6 +840,13 @@
   <button class="reopen-cover" onclick="reopenCover()">📖 표지 다시보기</button>
   <h1>모험도 여행도 귀찮아서 길드를 샀습니다.</h1>
 </header>
+
+<div class="crack-banner-wrap">
+  <a href="https://share.crack.wrtn.ai/3avp4px" target="_blank" rel="noopener noreferrer" class="crack-banner-link">
+    <span>⚔️ 크랙 본편으로 돌아가기</span>
+    <span>플레이 입장 →</span>
+  </a>
+</div>
 
 <nav class="tabs">
   <button class="tab-btn active" onclick="openTab('chars', this)">🎭 등장인물 &amp; 해금조건</button>
